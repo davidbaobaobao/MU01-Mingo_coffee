@@ -41,7 +41,7 @@ export default function HomePage() {
       {/* ── Hero ── */}
       <HeroVideo
         videoSrc="/hero-home.mp4"
-        posterSrc="/hero-home.jpeg"
+        posterSrc="/hero-poster.jpeg"
         tag="Establecido en Barcelona"
         headline="Un Oasis Modernista en el Corazón de Barcelona."
         subhead="Sabor la tensión entre geometría estructurada y curvas orgánicas en cada taza. Un santuario donde el patrimonio catalán se une a la cultura del café artesanal."

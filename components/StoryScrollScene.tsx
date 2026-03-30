@@ -6,21 +6,17 @@ import Link from "next/link";
 /**
  * StoryScrollScene
  *
- * Layout: 300vh scroll track → 100vh sticky panel.
- * The video fills the entire viewport (full bleed, no container).
- * Frame 0 is visible from the moment the section enters the screen.
- * Text lives in the left-side dark gradient zone — the right 60% of the
- * video is always clear so the pour action is never obscured.
+ * Layout: 450vh scroll track → 100vh sticky panel.
+ * The video fills the entire viewport. Frame 0 visible on entry.
+ * Text lives in the left dark gradient zone.
  *
- * Scroll drives:
- *   - video.currentTime  (forward on scroll-down, backward on scroll-up)
- *   - per-element opacity + translateY reveal
- *   - scroll hint fades out after first 15% of progress
+ * Performance: video src is injected lazily via IntersectionObserver
+ * (only starts downloading when section is 400px from viewport).
  */
 export default function StoryScrollScene() {
-  const trackRef   = useRef<HTMLDivElement>(null);
-  const videoRef   = useRef<HTMLVideoElement>(null);
-  const hintRef    = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const hintRef  = useRef<HTMLDivElement>(null);
 
   const tagRef   = useRef<HTMLSpanElement>(null);
   const headRef  = useRef<HTMLHeadingElement>(null);
@@ -33,14 +29,6 @@ export default function StoryScrollScene() {
     const video = videoRef.current;
     if (!track || !video) return;
 
-    video.preload = "auto";
-    const onLoaded = () => { video.currentTime = 0; };
-    video.addEventListener("loadedmetadata", onLoaded);
-    if (video.readyState >= 1) onLoaded();
-
-    // Text reveals compressed into 0–0.55 of progress.
-    // Progress beyond 0.55 is a comfortable hold — scene stays frozen
-    // while the user keeps scrolling before the next section appears.
     const elements: { el: React.RefObject<HTMLElement | null>; s: number; e: number }[] = [
       { el: tagRef,   s: 0.04, e: 0.14 },
       { el: headRef,  s: 0.12, e: 0.24 },
@@ -49,8 +37,7 @@ export default function StoryScrollScene() {
       { el: linkRef,  s: 0.46, e: 0.55 },
     ];
 
-    // Lerped display progress for smoothness
-    let targetProgress = 0;
+    let targetProgress  = 0;
     let displayProgress = 0;
     let rafId = 0;
 
@@ -64,43 +51,48 @@ export default function StoryScrollScene() {
     };
 
     const applyProgress = (p: number) => {
-      // Video scrub — map full progress range to video duration
       if (video.duration) {
         video.currentTime = Math.min(p, 1) * video.duration;
       }
-
-      // Text elements
       elements.forEach(({ el, s, e }) => {
         const node = el.current;
         if (!node) return;
         let t = 0;
-        if (p >= s && p <= e) {
-          t = (p - s) / (e - s);
-        } else if (p > e) {
-          t = 1;
-        }
-        // ease-out cubic on t for extra smoothness
+        if (p >= s && p <= e)  t = (p - s) / (e - s);
+        else if (p > e)        t = 1;
         const eased = 1 - Math.pow(1 - t, 3);
         node.style.opacity   = String(eased);
         node.style.transform = `translateY(${(1 - eased) * 28}px)`;
       });
-
-      // Scroll hint fades out in first 10% of progress
       if (hintRef.current) {
         hintRef.current.style.opacity = String(Math.max(0, 1 - p / 0.10));
       }
     };
 
     const tick = () => {
-      // Lerp factor: 0.10 = smooth but responsive
       displayProgress += (targetProgress - displayProgress) * 0.10;
       applyProgress(displayProgress);
       rafId = requestAnimationFrame(tick);
     };
 
-    const onScroll = () => {
-      targetProgress = getTargetProgress();
-    };
+    const onScroll = () => { targetProgress = getTargetProgress(); };
+
+    // ── Lazy video load: inject src only when section is near viewport ──
+    const onLoaded = () => { video.currentTime = 0; };
+    video.addEventListener("loadedmetadata", onLoaded);
+
+    const srcObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.src     = "/scroll_v60.mp4";
+          video.preload = "auto";
+          video.load();
+          srcObserver.disconnect();
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    srcObserver.observe(track);
 
     window.addEventListener("scroll", onScroll, { passive: true });
     targetProgress = getTargetProgress();
@@ -111,53 +103,43 @@ export default function StoryScrollScene() {
       window.removeEventListener("scroll", onScroll);
       video.removeEventListener("loadedmetadata", onLoaded);
       cancelAnimationFrame(rafId);
+      srcObserver.disconnect();
     };
   }, []);
 
   return (
     <div ref={trackRef} style={{ height: "450vh" }}>
-      {/* ── Sticky full-viewport panel ── */}
       <div className="sticky top-0 h-screen overflow-hidden">
 
-        {/* ── Video — true full bleed ── */}
+        {/* Video — no src in markup; injected lazily */}
         <video
           ref={videoRef}
           muted
           playsInline
-          preload="auto"
+          preload="none"
           className="absolute inset-0 w-full h-full object-cover"
           aria-label="Preparación de café V60 en la tostadería Mingo"
-        >
-          <source src="/scroll_v60.mp4" type="video/mp4" />
-        </video>
+        />
 
-        {/* ── Overlays ──
-             Left gradient: dark zone for text legibility (left 45% → transparent)
-             Bottom gradient: mild anchor to separate from next section  */}
+        {/* Overlays */}
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
             background: [
-              "linear-gradient(to right, rgba(26,10,8,0.82) 0%, rgba(26,10,8,0.60) 28%, rgba(26,10,8,0.18) 50%, transparent 66%)",
+              "linear-gradient(to right, rgba(26,10,8,0.85) 0%, rgba(26,10,8,0.65) 30%, rgba(26,10,8,0.20) 55%, transparent 70%)",
               "linear-gradient(to top,   rgba(26,10,8,0.40) 0%, transparent 25%)",
             ].join(", "),
           }}
         />
 
-        {/* ── Text block — left column, vertically centered ── */}
-        <div
-          className="absolute inset-0 flex items-center"
-          style={{ pointerEvents: "none" }}
-        >
-          <div
-            className="w-full max-w-7xl mx-auto px-6 lg:px-10"
-          >
-            {/* Constrain text to left ~42% — right side stays clear */}
+        {/* Text block */}
+        <div className="absolute inset-0 flex items-center" style={{ pointerEvents: "none" }}>
+          <div className="w-full max-w-7xl mx-auto px-6 lg:px-10">
+            {/* Mobile: full width; desktop: constrained to left ~42% */}
             <div
-              className="flex flex-col gap-5"
-              style={{ maxWidth: "min(42vw, 560px)", pointerEvents: "auto" }}
+              className="flex flex-col gap-5 w-full lg:w-[42vw] lg:max-w-[560px]"
+              style={{ pointerEvents: "auto" }}
             >
-              {/* Tag */}
               <span
                 ref={tagRef}
                 className="inline-flex self-start items-center px-3 py-1 rounded-full text-xs font-semibold uppercase"
@@ -175,7 +157,6 @@ export default function StoryScrollScene() {
                 Nuestra Historia
               </span>
 
-              {/* Headline */}
               <h2
                 ref={headRef}
                 className="font-bold leading-tight"
@@ -195,7 +176,6 @@ export default function StoryScrollScene() {
                 </em>
               </h2>
 
-              {/* Body 1 */}
               <p
                 ref={body1Ref}
                 className="text-sm lg:text-base leading-relaxed"
@@ -212,7 +192,6 @@ export default function StoryScrollScene() {
                 creemos que la belleza reside en la tensión entre lo estructurado y lo orgánico.
               </p>
 
-              {/* Body 2 */}
               <p
                 ref={body2Ref}
                 className="text-sm lg:text-base leading-relaxed"
@@ -230,7 +209,6 @@ export default function StoryScrollScene() {
                 la hora dorada mediterránea.
               </p>
 
-              {/* Link */}
               <Link
                 href="/our-story"
                 ref={linkRef}
@@ -250,7 +228,7 @@ export default function StoryScrollScene() {
           </div>
         </div>
 
-        {/* ── Scroll hint — bottom center, fades out as scroll begins ── */}
+        {/* Scroll hint */}
         <div
           ref={hintRef}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
@@ -265,11 +243,7 @@ export default function StoryScrollScene() {
           </svg>
           <span
             className="text-xs uppercase tracking-widest"
-            style={{
-              color: "rgba(220,193,184,0.7)",
-              letterSpacing: "0.14em",
-              fontFamily: "var(--font-jakarta), sans-serif",
-            }}
+            style={{ color: "rgba(220,193,184,0.7)", letterSpacing: "0.14em", fontFamily: "var(--font-jakarta), sans-serif" }}
           >
             Desplaza
           </span>
