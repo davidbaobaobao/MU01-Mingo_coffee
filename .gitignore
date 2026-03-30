@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Source media (large video/image assets — served from public/)
+media/
+
+# Misc
+.DS_Store
+*.local
+.env*

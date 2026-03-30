@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   Brand CSS custom properties — MU01 Mingo Coffee
+   Source of truth: brand.md
+───────────────────────────────────────────── */
+:root {
+  /* Core Brand */
+  --color-primary:               #9c441f;
+  --color-primary-container:     #f0845a;
+  --color-on-primary:            #ffffff;
+  --color-on-primary-container:  #672000;
+
+  --color-secondary:             #88512f;
+  --color-secondary-container:   #ffb68d;
+  --color-on-secondary:          #ffffff;
+  --color-on-secondary-container:#7a4524;
+
+  --color-tertiary:              #37675a;
+  --color-tertiary-container:    #7aab9c;
+  --color-tertiary-fixed:        #baeddd;
+  --color-tertiary-fixed-dim:    #9ed1c1;
+  --color-on-tertiary:           #ffffff;
+  --color-on-tertiary-container: #093f34;
+  --color-on-tertiary-fixed:     #002019;
+
+  /* Surface hierarchy */
+  --color-surface:                    #fff8f7;
+  --color-surface-dim:                #f4d2ce;
+  --color-surface-container-lowest:   #ffffff;
+  --color-surface-container-low:      #fff0ee;
+  --color-surface-container:          #ffe9e6;
+  --color-surface-container-high:     #ffe2dd;
+  --color-surface-container-highest:  #fddbd6;
+  --color-surface-variant:            #fddbd6;
+
+  /* Text & Outline */
+  --color-on-surface:         #291714;
+  --color-on-surface-variant: #56423c;
+  --color-outline:            #89726a;
+  --color-outline-variant:    #dcc1b8;
+
+  /* Inverse & Error */
+  --color-inverse-surface:    #402b28;
+  --color-inverse-on-surface: #ffedea;
+  --color-inverse-primary:    #ffb59a;
+  --color-error:              #ba1a1a;
+  --color-error-container:    #ffdad6;
+
+  /* Fixed */
+  --color-primary-fixed:     #ffdbcf;
+  --color-primary-fixed-dim: #ffb59a;
+  --color-secondary-fixed:   #ffdbc9;
+  --color-secondary-fixed-dim: #ffb68d;
+
+  /* Semantic aliases */
+  --color-espresso:    #1A0A08;
+  --color-latte:       #fddbd6;
+  --color-sage:        #37675a;
+  --color-coral:       #9c441f;
+  --color-peach:       #ffb68d;
+  --color-feathercream:#ffc9a1;
+
+  /* Elevation */
+  --shadow-ambient:    0 20px 60px rgba(41,23,20,0.06);
+  --shadow-ambient-lg: 0 40px 80px rgba(41,23,20,0.08);
+}
+
+/* ─────────────────────────────────────────────
+   Tailwind v4 @theme
+───────────────────────────────────────────── */
+@theme inline {
+  --color-primary:               var(--color-primary);
+  --color-primary-container:     var(--color-primary-container);
+  --color-on-primary:            var(--color-on-primary);
+  --color-on-primary-container:  var(--color-on-primary-container);
+
+  --color-secondary:             var(--color-secondary);
+  --color-secondary-container:   var(--color-secondary-container);
+  --color-on-secondary:          var(--color-on-secondary);
+  --color-on-secondary-container:var(--color-on-secondary-container);
+
+  --color-tertiary:              var(--color-tertiary);
+  --color-tertiary-container:    var(--color-tertiary-container);
+  --color-tertiary-fixed:        var(--color-tertiary-fixed);
+  --color-tertiary-fixed-dim:    var(--color-tertiary-fixed-dim);
+  --color-on-tertiary:           var(--color-on-tertiary);
+  --color-on-tertiary-container: var(--color-on-tertiary-container);
+  --color-on-tertiary-fixed:     var(--color-on-tertiary-fixed);
+
+  --color-surface:                   var(--color-surface);
+  --color-surface-dim:               var(--color-surface-dim);
+  --color-surface-container-lowest:  var(--color-surface-container-lowest);
+  --color-surface-container-low:     var(--color-surface-container-low);
+  --color-surface-container:         var(--color-surface-container);
+  --color-surface-container-high:    var(--color-surface-container-high);
+  --color-surface-container-highest: var(--color-surface-container-highest);
+  --color-surface-variant:           var(--color-surface-variant);
+
+  --color-on-surface:         var(--color-on-surface);
+  --color-on-surface-variant: var(--color-on-surface-variant);
+  --color-outline:            var(--color-outline);
+  --color-outline-variant:    var(--color-outline-variant);
+
+  --color-inverse-surface:    var(--color-inverse-surface);
+  --color-inverse-on-surface: var(--color-inverse-on-surface);
+  --color-inverse-primary:    var(--color-inverse-primary);
+  --color-error:              var(--color-error);
+  --color-primary-fixed:      var(--color-primary-fixed);
+  --color-primary-fixed-dim:  var(--color-primary-fixed-dim);
+
+  --color-espresso:    var(--color-espresso);
+  --color-latte:       var(--color-latte);
+  --color-sage:        var(--color-sage);
+  --color-coral:       var(--color-coral);
+  --color-peach:       var(--color-peach);
+  --color-feathercream:var(--color-feathercream);
+
+  /* Fonts */
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-headline: 'Noto Serif', Georgia, serif;
+  --font-body:     'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-md:   0.75rem;
+  --radius-lg:   1rem;
+  --radius-xl:   1.5rem;
+  --radius-2xl:  2rem;
+}
+
+/* ─────────────────────────────────────────────
+   Base
+───────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism nav */
+.glass-nav {
+  background: rgba(253,219,214,0.70);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Ambient glow */
+.shadow-ambient    { box-shadow: var(--shadow-ambient); }
+.shadow-ambient-lg { box-shadow: var(--shadow-ambient-lg); }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Bleed image off right edge */
+.bleed-right {
+  margin-right: -2rem;
+  border-radius: 1.5rem 0 0 1.5rem;
+}
+@media (min-width: 1024px) {
+  .bleed-right { margin-right: -5vw; }
+}

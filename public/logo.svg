@@ -1,0 +1,47 @@
+<svg width="100%" viewBox="0 0 680 520" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+  <mask id="imagine-text-gaps-9y8vdy" maskUnits="userSpaceOnUse"><rect x="0" y="0" width="680" height="520" fill="white"/><rect x="206.71875" y="391.96875" width="266.5625" height="85.828125" fill="black" rx="2"/><rect x="221.546875" y="474.453125" width="236.90625" height="17.078125" fill="black" rx="2"/></mask></defs>
+
+  <!-- ==================== FLAMINGO (flat, single colour) ==================== -->
+
+  <!-- Body -->
+  <ellipse cx="340" cy="242" rx="72" ry="62" fill="#E8638A" style="fill:rgb(232, 99, 138);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Wing overlay for feather depth -->
+  <path d="M278 222 Q252 200 260 252 Q266 282 298 278 Q278 260 278 222Z" fill="#D4527A" style="fill:rgb(212, 82, 122);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Neck S-curve -->
+  <path d="M332 185 Q356 165 362 138 Q366 116 355 100 Q348 88 340 84" stroke="#E8638A" stroke-width="20" fill="none" stroke-linecap="round" style="fill:none;stroke:rgb(232, 99, 138);color:rgb(255, 255, 255);stroke-width:20px;stroke-linecap:round;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Head -->
+  <ellipse cx="336" cy="80" rx="20" ry="18" fill="#E8638A" style="fill:rgb(232, 99, 138);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Beak (bent flamingo beak, same pink) -->
+  <path d="M350 74 Q372 70 378 77 Q381 82 374 87 Q364 90 352 84Z" fill="#E8638A" style="fill:rgb(232, 99, 138);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Beak lower / bent tip in darker tone -->
+  <path d="M370 76 Q380 79 378 87 Q372 90 364 86 Q370 82 370 76Z" fill="#C94B72" style="fill:rgb(201, 75, 114);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Eye (white cutout feel — just a tiny circle in contrast) -->
+  <circle cx="343" cy="76" r="4" fill="white" opacity="0.9" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.9;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <circle cx="343" cy="76" r="2" fill="#C94B72" style="fill:rgb(201, 75, 114);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Leg 1 -->
+  <path d="M322 300 Q318 342 314 374 Q311 388 306 392" stroke="#E8638A" stroke-width="7" fill="none" stroke-linecap="round" style="fill:none;stroke:rgb(232, 99, 138);color:rgb(255, 255, 255);stroke-width:7px;stroke-linecap:round;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Knee bump -->
+  <path d="M314 374 Q304 382 306 392 Q312 390 318 384 Q321 379 314 374" fill="#E8638A" style="fill:rgb(232, 99, 138);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Foot 1 -->
+  <path d="M306 392 Q297 400 291 399 M306 392 Q304 401 298 406 M306 392 Q312 400 310 406" stroke="#E8638A" stroke-width="4" fill="none" stroke-linecap="round" mask="url(#imagine-text-gaps-9y8vdy)" style="fill:none;stroke:rgb(232, 99, 138);color:rgb(255, 255, 255);stroke-width:4px;stroke-linecap:round;stroke-linejoin:miter;opacity:1;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- Leg 2 (tucked slightly behind) -->
+  <path d="M352 303 Q356 344 358 374 Q360 388 364 393" stroke="#D4527A" stroke-width="5.5" fill="none" stroke-linecap="round" opacity="0.7" style="fill:none;stroke:rgb(212, 82, 122);color:rgb(255, 255, 255);stroke-width:5.5px;stroke-linecap:round;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <!-- Foot 2 -->
+  <path d="M364 393 Q357 401 353 401 M364 393 Q363 402 357 407 M364 393 Q370 401 368 407" stroke="#D4527A" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.7" mask="url(#imagine-text-gaps-9y8vdy)" style="fill:none;stroke:rgb(212, 82, 122);color:rgb(255, 255, 255);stroke-width:3.5px;stroke-linecap:round;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Anthropic Sans&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;font-size:16px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <!-- ==================== TYPOGRAPHY ==================== -->
+  <text x="340" y="460" text-anchor="middle" font-family="'Cormorant Garamond', 'Georgia', serif" font-size="72" font-weight="300" letter-spacing="14" fill="#E8638A" style="fill:rgb(232, 99, 138);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:&quot;Cormorant Garamond&quot;, Georgia, serif;font-size:72px;font-weight:300;text-anchor:middle;dominant-baseline:auto">mingo</text>
+
+  <!-- Tagline -->
+  <text x="340" y="487" text-anchor="middle" font-family="'Cormorant Garamond', 'Georgia', serif" font-size="11.5" font-weight="300" letter-spacing="10" fill="#E8638A" opacity="0.7" style="fill:rgb(232, 99, 138);stroke:none;color:rgb(255, 255, 255);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:0.7;font-family:&quot;Cormorant Garamond&quot;, Georgia, serif;font-size:11.5px;font-weight:300;text-anchor:middle;dominant-baseline:auto">café · barcelona</text>
+
+</svg>

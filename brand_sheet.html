@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Brand Sheet — Mingo Coffee · MU01</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary:               #9c441f;
+  --primary-container:     #f0845a;
+  --on-primary:            #ffffff;
+  --on-primary-container:  #672000;
+  --secondary:             #88512f;
+  --secondary-container:   #ffb68d;
+  --tertiary:              #37675a;
+  --tertiary-fixed:        #baeddd;
+  --on-tertiary-fixed:     #002019;
+  --surface:               #fff8f7;
+  --surface-low:           #fff0ee;
+  --surface-container:     #ffe9e6;
+  --surface-highest:       #fddbd6;
+  --on-surface:            #291714;
+  --on-surface-variant:    #56423c;
+  --outline-variant:       #dcc1b8;
+  --espresso:              #1A0A08;
+}
+
+body {
+  background: var(--surface);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--on-surface);
+  line-height: 1.5;
+}
+
+.sheet {
+  width: 1200px;
+  margin: 0 auto;
+  padding: 60px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--outline-variant);
+  margin-bottom: 48px;
+}
+.brand-name {
+  font-family: 'Noto Serif', serif;
+  font-style: italic;
+  font-size: 48px;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.brand-meta {
+  text-align: right;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  line-height: 1.8;
+}
+
+/* Grid */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-bottom: 48px; }
+
+/* Section labels */
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+/* Color palette */
+.palette { display: flex; gap: 0; margin-bottom: 16px; border-radius: 12px; overflow: hidden; }
+.swatch { flex: 1; height: 64px; position: relative; }
+.swatch-label {
+  position: absolute;
+  bottom: 8px; left: 10px;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+.swatch-card {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.swatch-color { height: 56px; }
+.swatch-info { padding: 8px 10px; background: white; }
+.swatch-name { font-size: 10px; font-weight: 600; color: var(--on-surface); }
+.swatch-hex { font-size: 9px; color: var(--on-surface-variant); font-family: monospace; }
+
+/* Typography showcase */
+.type-specimen { margin-bottom: 20px; }
+.type-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-bottom: 6px;
+}
+.type-display {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-style: italic;
+  color: var(--primary);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.type-headline {
+  font-family: 'Noto Serif', serif;
+  font-size: 32px;
+  color: var(--on-surface);
+  line-height: 1.2;
+}
+.type-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  color: var(--on-surface-variant);
+  line-height: 1.7;
+  max-width: 460px;
+}
+.type-label-eg {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+  font-weight: 600;
+}
+
+/* Component previews */
+.comp-card {
+  background: var(--surface-container);
+  border-radius: 16px;
+  padding: 28px;
+}
+.comp-title { font-size: 13px; font-weight: 600; color: var(--on-surface); margin-bottom: 16px; }
+
+/* Buttons */
+.btn-row { display: flex; flex-direction: column; gap: 10px; }
+.btn {
+  border: none; cursor: pointer;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 16px;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-secondary { background: var(--secondary-container); color: var(--on-primary-container); }
+.btn-ghost {
+  background: transparent; color: var(--primary);
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--tertiary-fixed);
+  text-decoration-thickness: 2px;
+  padding: 12px 0;
+}
+
+/* Card */
+.preview-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(41,23,20,0.06);
+}
+.card-img {
+  height: 120px;
+  background: linear-gradient(135deg, var(--primary-container), var(--primary));
+  display: flex; align-items: center; justify-content: center;
+}
+.card-img-inner {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.card-body { padding: 20px; }
+.card-tag {
+  display: inline-block;
+  background: var(--tertiary-fixed);
+  color: var(--on-tertiary-fixed);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 999px;
+  margin-bottom: 10px;
+}
+.card-headline {
+  font-family: 'Noto Serif', serif;
+  font-size: 18px; color: var(--on-surface);
+  margin-bottom: 6px;
+}
+.card-body-text {
+  font-size: 13px; color: var(--on-surface-variant);
+  line-height: 1.6; margin-bottom: 12px;
+}
+.card-price {
+  font-size: 20px; font-weight: 700;
+  color: var(--primary);
+}
+
+/* Input */
+.input-preview {
+  background: var(--surface-highest);
+  border: none;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: var(--on-surface-variant);
+  width: 100%;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+/* Nav preview */
+.nav-preview {
+  background: rgba(253,219,214,0.70);
+  backdrop-filter: blur(20px);
+  border-radius: 12px;
+  padding: 14px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.nav-logo {
+  font-family: 'Noto Serif', serif;
+  font-style: italic; font-size: 22px;
+  color: var(--primary);
+}
+.nav-links { display: flex; gap: 20px; }
+.nav-link { font-size: 13px; font-weight: 500; color: var(--on-surface-variant); }
+.nav-link.active {
+  color: var(--primary); font-weight: 700;
+  border-bottom: 2px solid var(--tertiary-fixed);
+}
+.nav-cta {
+  background: var(--primary); color: white;
+  padding: 8px 18px; border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+}
+
+/* Design principles */
+.principles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.principle-card {
+  background: var(--surface-low);
+  border-radius: 12px;
+  padding: 20px;
+}
+.principle-jp {
+  font-family: 'Noto Serif', serif;
+  font-size: 28px;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.principle-en {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-surface-variant);
+  margin-bottom: 8px;
+}
+.principle-desc { font-size: 12px; color: var(--on-surface-variant); line-height: 1.6; }
+
+/* Footer */
+.sheet-footer {
+  border-top: 1px solid var(--outline-variant);
+  margin-top: 48px;
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-brand { font-family: 'Noto Serif', serif; font-style: italic; font-size: 20px; color: var(--primary); }
+.footer-meta { font-size: 11px; color: var(--on-surface-variant); text-align: right; line-height: 1.8; }
+
+/* Design rules callout */
+.rules-box {
+  background: var(--espresso);
+  color: white;
+  border-radius: 16px;
+  padding: 28px;
+}
+.rules-title { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--outline-variant); margin-bottom: 16px; }
+.rule {
+  display: flex; gap: 12px;
+  font-size: 12px; line-height: 1.6;
+  margin-bottom: 10px;
+  color: rgba(255,255,255,0.75);
+}
+.rule-icon { color: var(--tertiary-fixed); flex-shrink: 0; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="brand-name">Mingo</div>
+      <div style="font-size:12px;color:var(--on-surface-variant);margin-top:4px;letter-spacing:0.04em;">Mediterranean Tropicality · Barcelona</div>
+    </div>
+    <div class="brand-meta">
+      <div>MU01-Mingo-Coffee</div>
+      <div>Vitrina Studio</div>
+      <div>Marzo 2026</div>
+      <div>Design System v1.0</div>
+    </div>
+  </div>
+
+  <!-- Color Palette -->
+  <div>
+    <div class="section-label">Chromatique Palette</div>
+    <div class="palette">
+      <div class="swatch" style="background:#1A0A08;">
+        <span class="swatch-label" style="color:rgba(255,255,255,0.5);font-size:9px;">Espresso</span>
+      </div>
+      <div class="swatch" style="background:#9c441f;">
+        <span class="swatch-label" style="color:rgba(255,255,255,0.8);font-size:9px;">Primary</span>
+      </div>
+      <div class="swatch" style="background:#f0845a;">
+        <span class="swatch-label" style="color:rgba(255,255,255,0.9);font-size:9px;">Flamingo</span>
+      </div>
+      <div class="swatch" style="background:#ffb68d;">
+        <span class="swatch-label" style="color:#672000;font-size:9px;">Peach</span>
+      </div>
+      <div class="swatch" style="background:#fff0ee;">
+        <span class="swatch-label" style="color:var(--on-surface-variant);font-size:9px;">Surface Low</span>
+      </div>
+      <div class="swatch" style="background:#fddbd6;">
+        <span class="swatch-label" style="color:var(--on-surface-variant);font-size:9px;">Feather Cream</span>
+      </div>
+      <div class="swatch" style="background:#baeddd;">
+        <span class="swatch-label" style="color:var(--on-tertiary-fixed);font-size:9px;">Tertiary Fixed</span>
+      </div>
+      <div class="swatch" style="background:#37675a;">
+        <span class="swatch-label" style="color:rgba(255,255,255,0.85);font-size:9px;">Sage</span>
+      </div>
+    </div>
+
+    <div class="palette-grid">
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#1A0A08;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Espresso</div>
+          <div class="swatch-hex">#1A0A08</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#9c441f;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Flamingo Coral</div>
+          <div class="swatch-hex">#9c441f</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#f0845a;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Primary Container</div>
+          <div class="swatch-hex">#f0845a</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#ffb68d;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Feather Cream</div>
+          <div class="swatch-hex">#ffb68d</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#37675a;"></div>
+        <div class="swatch-info" style="background:white;">
+          <div class="swatch-name">Sage Green</div>
+          <div class="swatch-hex">#37675a</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Typography -->
+    <div>
+      <div class="section-label">Typography</div>
+
+      <div class="type-specimen">
+        <div class="type-label">Display · Playfair Display Italic 700</div>
+        <div class="type-display">Oasis</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-label">Headline · Noto Serif 700</div>
+        <div class="type-headline">Inspired by Modernisme</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-label">Body · Plus Jakarta Sans 400 · on-surface-variant</div>
+        <div class="type-body">Savor the dialogue between structured geometry and organic curves in every cup. A sanctuary where Catalan heritage meets artisanal coffee culture.</div>
+      </div>
+
+      <div class="type-specimen">
+        <div class="type-label">Label · Plus Jakarta Sans 600 · Tertiary</div>
+        <div class="type-label-eg">Established in Barcelona</div>
+      </div>
+
+      <div style="margin-top:20px; background:var(--surface-low); border-radius:12px; padding:16px;">
+        <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--on-surface-variant);margin-bottom:12px;">Type Scale</div>
+        <div style="display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:56px;color:var(--primary);letter-spacing:-0.02em;line-height:1;">Aa</span>
+          <span style="font-family:'Noto Serif',serif;font-size:32px;">Aa</span>
+          <span style="font-size:20px;font-weight:600;">Aa</span>
+          <span style="font-size:16px;font-weight:400;color:var(--on-surface-variant);">Aa</span>
+          <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--tertiary);font-weight:600;">Aa</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design Principles -->
+    <div>
+      <div class="section-label">Design Principles</div>
+      <div class="principles">
+        <div class="principle-card">
+          <div class="principle-jp">間</div>
+          <div class="principle-en">Ma · Negative Space</div>
+          <div class="principle-desc">Silence around every element is intentional. 7rem section breathing room.</div>
+        </div>
+        <div class="principle-card">
+          <div class="principle-jp">侘</div>
+          <div class="principle-en">Wabi · Austere Beauty</div>
+          <div class="principle-desc">Removing is designing. Less is the decision. No ornament without purpose.</div>
+        </div>
+        <div class="principle-card">
+          <div class="principle-jp">渋</div>
+          <div class="principle-en">Shibui · Subtle Elegance</div>
+          <div class="principle-desc">Noticed on second look, never the first. Tonal depth over explicit borders.</div>
+        </div>
+        <div class="principle-card">
+          <div class="principle-jp">静寂</div>
+          <div class="principle-en">Seijaku · Tranquility</div>
+          <div class="principle-desc">The design calms — never pressures. Warm Mediterranean golden hour.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div class="section-label">Design Dials</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+          <div style="background:var(--primary);color:white;border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:28px;font-weight:700;line-height:1;">7</div>
+            <div style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7;margin-top:4px;">Variance</div>
+          </div>
+          <div style="background:var(--primary-container);color:white;border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:28px;font-weight:700;line-height:1;">5</div>
+            <div style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;margin-top:4px;">Motion</div>
+          </div>
+          <div style="background:var(--tertiary);color:white;border-radius:12px;padding:16px;text-align:center;">
+            <div style="font-size:28px;font-weight:700;line-height:1;">4</div>
+            <div style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7;margin-top:4px;">Density</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Component Previews -->
+  <div class="section-label">Component Previews</div>
+  <div class="grid-3">
+    <!-- Buttons -->
+    <div class="comp-card">
+      <div class="comp-title">Buttons</div>
+      <div class="btn-row">
+        <button class="btn btn-primary">Order Now</button>
+        <button class="btn btn-secondary">Explore the Menu</button>
+        <button class="btn btn-ghost">Read our full story →</button>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div>
+      <div style="margin-bottom:8px;"></div>
+      <div class="preview-card">
+        <div class="card-img">
+          <div class="card-img-inner">☕</div>
+        </div>
+        <div class="card-body">
+          <div class="card-tag">Signature Series</div>
+          <div class="card-headline">Flamingo Coral Cortado</div>
+          <div class="card-body-text">Double shot balanced with silky textured milk and a hint of hibiscus bloom.</div>
+          <div class="card-price">€4.50</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav + Input -->
+    <div>
+      <div class="comp-title" style="margin-bottom:12px;">Navigation (Glassmorphism)</div>
+      <div class="nav-preview">
+        <div class="nav-logo">Mingo</div>
+        <div class="nav-links">
+          <span class="nav-link">Our Story</span>
+          <span class="nav-link active">Menu</span>
+          <span class="nav-link">Locations</span>
+        </div>
+        <div class="nav-cta">Order Now</div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="comp-title">Form Input (Soft Inset)</div>
+        <input class="input-preview" type="email" placeholder="Your email address" readonly/>
+        <button class="btn btn-primary" style="width:100%;">Subscribe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Design Rules -->
+  <div class="grid-2" style="margin-top:8px;">
+    <div class="rules-box">
+      <div class="rules-title">Design Rules — Always</div>
+      <div class="rule"><span class="rule-icon">✓</span><span>Tonal background shifts replace all structural borders</span></div>
+      <div class="rule"><span class="rule-icon">✓</span><span>rounded-xl (1.5rem) on all image containers — Gaudí curves</span></div>
+      <div class="rule"><span class="rule-icon">✓</span><span>Espresso (#1A0A08) for deep blacks — never pure #000000</span></div>
+      <div class="rule"><span class="rule-icon">✓</span><span>Sage green (tertiary) for links, info states, success</span></div>
+      <div class="rule"><span class="rule-icon">✓</span><span>Asymmetric editorial hero — VARIANCE:7 demands grid-breaking</span></div>
+      <div class="rule"><span class="rule-icon">✓</span><span>7rem section breathing room — luxury is the space you don't fill</span></div>
+      <div class="rule"><span class="rule-icon">✓</span><span>Ambient glow shadows: 40–60px blur, 4–8% opacity, espresso-tinted</span></div>
+    </div>
+    <div class="rules-box">
+      <div class="rules-title">Anti-Patterns — Never</div>
+      <div class="rule"><span style="color:#f0845a;flex-shrink:0;font-weight:700;">✗</span><span>1px solid borders for section dividers or layout structure</span></div>
+      <div class="rule"><span style="color:#f0845a;flex-shrink:0;font-weight:700;">✗</span><span>Sharp 90° corners — everything rounded-lg or rounded-xl minimum</span></div>
+      <div class="rule"><span style="color:#f0845a;flex-shrink:0;font-weight:700;">✗</span><span>Blue for links or info — use tertiary sage (#37675a)</span></div>
+      <div class="rule"><span style="color:#f0845a;flex-shrink:0;font-weight:700;">✗</span><span>&lt;hr&gt; dividers — use spacing-4 (1.4rem) between list items</span></div>
+      <div class="rule"><span style="color:#f0845a;flex-shrink:0;font-weight:700;">✗</span><span>Centered hero — asymmetric editorial layout required</span></div>
+      <div class="rule"><span style="color:#f0845a;flex-shrink:0;font-weight:700;">✗</span><span>Inline hex values in components — always var(--color-x)</span></div>
+      <div class="rule"><span style="color:#f0845a;flex-shrink:0;font-weight:700;">✗</span><span>Generic copy — be specific, be Barcelona, be artisanal</span></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="sheet-footer">
+    <div>
+      <div class="footer-brand">Mingo</div>
+      <div style="font-size:11px;color:var(--on-surface-variant);margin-top:2px;">Hand-painted in Barcelona</div>
+    </div>
+    <div class="footer-meta">
+      <div>MU01-Mingo-Coffee · Vitrina Studio</div>
+      <div>Mediterranean Tropicality Design System</div>
+      <div>VARIANCE:7 · MOTION:5 · DENSITY:4</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
